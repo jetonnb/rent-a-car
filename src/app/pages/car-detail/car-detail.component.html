@@ -1,0 +1,15 @@
+<div *ngIf="car; else notFound">
+  <h2>{{ car.name }}</h2>
+  <img
+    [src]="car.imageUrl"
+    alt="{{ car.name }}"
+    class="img-fluid rounded mb-3"
+  />
+  <p><strong>Price per day:</strong> ${{ car.pricePerDay }}</p>
+  <p>{{ car.description }}</p>
+  <a routerLink="/reservations" class="btn btn-success">Reserve Now</a>
+</div>
+
+<ng-template #notFound>
+  <h3>Car not found</h3>
+</ng-template>

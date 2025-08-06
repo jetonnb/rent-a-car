@@ -1,0 +1,39 @@
+<div class="container mt-4" *ngIf="loading">
+  <p>Loading...</p>
+</div>
+
+<div class="container mt-4" *ngIf="!loading && isAdmin">
+  <h2>All Reservations</h2>
+  <table class="table table-bordered table-striped">
+    <thead class="table-dark">
+      <tr>
+        <th>Full Name</th>
+        <th>Email</th>
+        <th>Pickup Date</th>
+        <th>Return Date</th>
+        <th>Car Model</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let reservation of reservations$ | async">
+        <td>{{ reservation.fullName }}</td>
+        <td>{{ reservation.email }}</td>
+        <td>{{ reservation.pickupDate }}</td>
+        <td>{{ reservation.returnDate }}</td>
+        <td>{{ reservation.carModel }}</td>
+        <td>
+          <button
+            class="btn btn-sm btn-danger"
+            (click)="deleteReservation(reservation.id)"
+          >
+            Delete
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="mt-4">Admin Dashboard</h2>
+  <button class="btn btn-danger mt-3" (click)="logout()">Logout</button>
+</div>

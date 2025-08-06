@@ -1,0 +1,27 @@
+<div class="add-car-form">
+  <h2>Add New Car</h2>
+  <form [formGroup]="carForm" (ngSubmit)="onSubmit()">
+    <label for="name">Name</label>
+    <input id="name" formControlName="name" type="text" />
+
+    <label for="imageUrl">Image URL</label>
+    <input id="imageUrl" formControlName="imageUrl" type="text" />
+
+    <label for="pricePerDay">Price Per Day</label>
+    <input id="pricePerDay" formControlName="pricePerDay" type="number" />
+
+    <label for="rating">Rating</label>
+    <input id="rating" formControlName="rating" type="number" step="0.1" />
+
+    <label for="features">Features (comma-separated)</label>
+    <input id="features" formControlName="features" type="text" />
+
+    <label for="ownerName">Owner Name</label>
+    <input id="ownerName" formControlName="ownerName" type="text" />
+
+    <label for="ownerAvatar">Owner Avatar URL</label>
+    <input id="ownerAvatar" formControlName="ownerAvatar" type="text" />
+
+    <button type="submit">Add Car</button>
+  </form>
+</div>

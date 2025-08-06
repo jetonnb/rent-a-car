@@ -1,0 +1,145 @@
+<!-- Cards grid (same as before) -->
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <button class="btn btn-outline-secondary">
+      <i class="ri-filter-3-line"></i> Filters
+    </button>
+    <div>
+      <label class="me-2">Sort by:</label>
+      <select class="form-select d-inline-block w-auto">
+        <option selected>Recommended</option>
+        <option>Price Low to High</option>
+        <option>Price High to Low</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-4 mb-4" *ngFor="let car of cars">
+      <div class="card h-100 shadow-sm">
+        <img [src]="car.imageUrl" class="card-img-top" [alt]="car.name" />
+        <div class="card-body">
+          <h5 class="card-title">{{ car.name }}</h5>
+          <div class="mb-2">
+            <i class="ri-star-fill text-warning"></i>
+            <strong>{{ car.rating }}</strong>
+          </div>
+          <div class="mb-2">
+            <span
+              class="badge bg-light text-dark me-1"
+              *ngFor="let feature of car.features"
+            >
+              {{ feature }}
+            </span>
+          </div>
+          <div class="d-flex align-items-center mb-2">
+            <img
+              [src]="car.ownerAvatar"
+              class="rounded-circle me-2"
+              width="30"
+              height="30"
+            />
+            <small>{{ car.ownerName }}</small>
+          </div>
+          <p class="mb-2">
+            <span class="fs-5 fw-bold">${{ car.pricePerDay }}</span
+            >/day
+          </p>
+          <button class="btn btn-primary w-100" (click)="openModal(car)">
+            Contact Owner
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal (Styled exactly like your screenshot) -->
+<div class="modal fade" id="contactOwnerModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4 p-3">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="fw-bold mb-0">Contact Owner</h5>
+        <br />
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+        ></button>
+      </div>
+
+      <div *ngIf="selectedCar">
+        <!-- Car Info -->
+        <div class="d-flex align-items-center mb-3 border-bottom pb-3">
+          <img [src]="selectedCar.imageUrl" width="80" class="rounded-3 me-3" />
+          <div>
+            <div class="fw-semibold">{{ selectedCar.name }}</div>
+            <div class="small text-muted">
+              <i class="ri-star-fill text-warning"></i>
+              {{ selectedCar.rating }} (124 reviews)
+            </div>
+            <div class="fw-bold text-primary mt-1">
+              ${{ selectedCar.pricePerDay }}/day
+            </div>
+          </div>
+        </div>
+
+        <!-- Owner Info -->
+        <h6 class="fw-bold mb-2">Car Owner</h6>
+        <div class="d-flex align-items-center mb-3">
+          <img
+            [src]="selectedCar.ownerAvatar"
+            width="30"
+            height="30"
+            class="rounded-circle me-2"
+          />
+          <div>
+            <div class="fw-semibold">{{ selectedCar.ownerName }}</div>
+            <small class="text-muted"
+              ><i class="ri-time-line"></i> Usually responds within 1
+              hour</small
+            >
+          </div>
+        </div>
+
+        <!-- Phone Box -->
+        <div class="bg-light text-center p-3 rounded-3 mb-3 border">
+          <div class="fw-bold text-primary fs-5">(555) 123-4567</div>
+          <small class="text-muted">Available 8:00 AM - 8:00 PM</small>
+        </div>
+
+        <!-- Call / Message Buttons -->
+        <button class="btn btn-primary w-100 mb-2">
+          <i class="ri-phone-line me-1"></i> Call Owner
+        </button>
+        <button class="btn btn-outline-primary w-100">
+          <i class="ri-mail-line me-1"></i> Send Message
+        </button>
+
+        <!-- Booking Tips -->
+        <div class="bg-light rounded-3 p-3 mt-4">
+          <h6 class="fw-semibold mb-2">
+            <i class="ri-information-line text-primary"></i> Booking Tips
+          </h6>
+          <br />
+          <ul class="list-unstyled mb-0">
+            <li class="mb-1">
+              <i class="ri-checkbox-circle-line text-success me-1"></i>
+              Ask about vehicle condition and available features
+            </li>
+            <br />
+            <li class="mb-1">
+              <i class="ri-checkbox-circle-line text-success me-1"></i>
+              Confirm pickup and return locations and times
+            </li>
+            <br />
+            <li>
+              <i class="ri-checkbox-circle-line text-success me-1"></i>
+              Inquire about payment methods and security deposit
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

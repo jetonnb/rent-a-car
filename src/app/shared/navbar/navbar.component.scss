@@ -1,0 +1,12 @@
+.navbar-nav .nav-link {
+  margin: 0 10px;
+  font-weight: 500;
+}
+
+.btn-primary {
+  background-color: #2563eb; /* matches Tailwind blue-600 like screenshot */
+  border: none;
+}
+.btn-primary:hover {
+  background-color: #1d4ed8;
+}

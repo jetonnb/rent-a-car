@@ -1,0 +1,77 @@
+<div class="card shadow p-4 mx-auto" style="max-width: 600px">
+  <h2 class="mb-4">Make a Reservation</h2>
+  <form [formGroup]="reservationForm" (ngSubmit)="onSubmit()">
+    <div class="mb-3">
+      <label class="form-label">Full Name</label>
+      <input
+        type="text"
+        class="form-control"
+        formControlName="fullName"
+        [ngClass]="{ 'is-invalid': isInvalid('fullName') }"
+      />
+      <div class="invalid-feedback" *ngIf="isInvalid('fullName')">
+        Full name is required.
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Email</label>
+      <input
+        type="email"
+        class="form-control"
+        formControlName="email"
+        [ngClass]="{ 'is-invalid': isInvalid('email') }"
+      />
+      <div class="invalid-feedback" *ngIf="isInvalid('email')">
+        Please enter a valid email.
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Pick-up Date</label>
+      <input
+        type="date"
+        class="form-control"
+        formControlName="pickupDate"
+        [ngClass]="{ 'is-invalid': isInvalid('pickupDate') }"
+      />
+      <div class="invalid-feedback" *ngIf="isInvalid('pickupDate')">
+        Pick-up date is required.
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Return Date</label>
+      <input
+        type="date"
+        class="form-control"
+        formControlName="returnDate"
+        [ngClass]="{ 'is-invalid': isInvalid('returnDate') }"
+      />
+      <div class="invalid-feedback" *ngIf="isInvalid('returnDate')">
+        Return date is required.
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Car Model</label>
+      <input
+        type="text"
+        class="form-control"
+        formControlName="carModel"
+        [ngClass]="{ 'is-invalid': isInvalid('carModel') }"
+      />
+      <div class="invalid-feedback" *ngIf="isInvalid('carModel')">
+        Car model is required.
+      </div>
+    </div>
+
+    <button
+      type="submit"
+      class="btn btn-primary w-100"
+      [disabled]="reservationForm.invalid"
+    >
+      Submit Reservation
+    </button>
+  </form>
+</div>
